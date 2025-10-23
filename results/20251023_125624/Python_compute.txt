@@ -1,0 +1,14 @@
+Running 30s test @ http://python-server:8083/compute
+  4 threads and 100 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.27s   440.42ms   1.99s    61.86%
+    Req/Sec    15.87     14.29    80.00     84.59%
+  Latency Distribution
+     50%    1.30s 
+     75%    1.64s 
+     90%    1.82s 
+     99%    1.99s 
+  1053 requests in 30.06s, 234.46KB read
+  Socket errors: connect 0, read 0, write 0, timeout 699
+Requests/sec:     35.02
+Transfer/sec:      7.80KB

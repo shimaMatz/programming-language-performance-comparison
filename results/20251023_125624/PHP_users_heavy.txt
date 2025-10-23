@@ -1,0 +1,13 @@
+Running 30s test @ http://php-server:8085/users
+  4 threads and 500 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   161.14ms  108.72ms   1.12s    92.69%
+    Req/Sec     0.87k   300.03     1.44k    71.07%
+  Latency Distribution
+     50%  116.20ms
+     75%  179.25ms
+     90%  213.02ms
+     99%  727.03ms
+  101341 requests in 30.14s, 87.08MB read
+Requests/sec:   3361.81
+Transfer/sec:      2.89MB

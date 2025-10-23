@@ -1,0 +1,13 @@
+Running 30s test @ http://go-server:8081/compute
+  4 threads and 100 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   131.44ms  168.83ms   1.39s    86.26%
+    Req/Sec   315.35    106.33   730.00     71.21%
+  Latency Distribution
+     50%   90.47ms
+     75%  176.24ms
+     90%  374.40ms
+     99%  737.37ms
+  37710 requests in 30.03s, 13.67MB read
+Requests/sec:   1255.71
+Transfer/sec:    465.99KB

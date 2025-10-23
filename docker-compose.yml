@@ -1,0 +1,182 @@
+version: '3.8'
+
+services:
+  # Go server
+  go-server:
+    build:
+      context: ./go
+      dockerfile: Dockerfile
+    container_name: perf-go
+    ports:
+      - "8081:8081"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    environment:
+      - GO_ENV=production
+    networks:
+      - benchmark-net
+    restart: unless-stopped
+
+  # Node.js server
+  nodejs-server:
+    build:
+      context: ./nodejs
+      dockerfile: Dockerfile
+    container_name: perf-nodejs
+    ports:
+      - "8082:8082"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    environment:
+      - NODE_ENV=production
+    networks:
+      - benchmark-net
+    restart: unless-stopped
+
+  # Python server
+  python-server:
+    build:
+      context: ./python
+      dockerfile: Dockerfile
+    container_name: perf-python
+    ports:
+      - "8083:8083"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    networks:
+      - benchmark-net
+    restart: unless-stopped
+
+  # Ruby server
+  ruby-server:
+    build:
+      context: ./ruby
+      dockerfile: Dockerfile
+    container_name: perf-ruby
+    ports:
+      - "8084:8084"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    environment:
+      - RACK_ENV=production
+      - RAILS_ENV=production
+    networks:
+      - benchmark-net
+    restart: unless-stopped
+
+  # PHP server
+  php-server:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: perf-php
+    ports:
+      - "8085:8085"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    environment:
+      - PHP_ENV=production
+    networks:
+      - benchmark-net
+    restart: unless-stopped
+
+  # Benchmark runner
+  benchmark:
+    build:
+      context: ./benchmark
+      dockerfile: Dockerfile
+    container_name: perf-benchmark
+    volumes:
+      - ./results:/benchmark/results
+    networks:
+      - benchmark-net
+    depends_on:
+      - go-server
+      - nodejs-server
+      - python-server
+      - ruby-server
+      - php-server
+    profiles:
+      - benchmark
+
+  # Monitoring (Optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: perf-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - benchmark-net
+    profiles:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: perf-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    networks:
+      - benchmark-net
+    profiles:
+      - monitoring
+
+networks:
+  benchmark-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  prometheus_data:
+  grafana_data:

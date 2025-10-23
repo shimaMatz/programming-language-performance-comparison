@@ -1,0 +1,14 @@
+Running 30s test @ http://ruby-server:8084/compute
+  4 threads and 100 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.03s   468.63ms   2.00s    61.68%
+    Req/Sec     9.58      6.85    40.00     74.32%
+  Latency Distribution
+     50%  995.83ms
+     75%    1.43s 
+     90%    1.70s 
+     99%    1.94s 
+  910 requests in 30.06s, 427.45KB read
+  Socket errors: connect 0, read 0, write 0, timeout 435
+Requests/sec:     30.27
+Transfer/sec:     14.22KB

@@ -1,0 +1,13 @@
+Running 30s test @ http://nodejs-server:8082/users
+  4 threads and 500 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    38.79ms   16.53ms 219.82ms   91.93%
+    Req/Sec     3.34k   789.92     4.81k    73.11%
+  Latency Distribution
+     50%   34.10ms
+     75%   40.50ms
+     90%   51.18ms
+     99%  111.86ms
+  397730 requests in 30.04s, 347.06MB read
+Requests/sec:  13239.47
+Transfer/sec:     11.55MB
